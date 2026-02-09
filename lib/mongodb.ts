@@ -11,7 +11,7 @@ export async function connectDB() {
   if (isConnected) return;
 
   try {
-    await mongoose.connect(MONGODB_URI!);
+    await mongoose.connect(MONGODB_URI as string);
     isConnected = true;
     console.log("Connected to DB");
   } catch (error) {
