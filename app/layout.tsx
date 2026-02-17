@@ -1,15 +1,21 @@
+import type { Metadata } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "QR-Hire",
+  description: "QR flyer job postings for local vendors",
+};
+
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
   return (
     <html lang="en">
-      <body>
-        <nav>This navbar appears on EVERY page</nav>
-        {children}  {/* Your actual page content goes here */}
-        <footer>This footer appears on EVERY page</footer>
+      <body className="min-h-screen bg-background text-foreground">
+        {children}
       </body>
     </html>
-  )
+  );
 }
