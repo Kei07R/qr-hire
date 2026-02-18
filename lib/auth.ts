@@ -48,12 +48,14 @@ export const authOptions: NextAuthOptions = {
     jwt: async ({ token, user }) => {
       if (user) {
         token.userId = user.id;
+        token.storeName = user.storeName;
       }
       return token;
     },
     session: async ({ session, token }) => {
       if (session.user) {
         session.user.id = token.userId as string;
+        session.user.storeName = token.storeName as string;
       }
       return session;
     },
