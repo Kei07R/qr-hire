@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
+import { DM_Sans } from "next/font/google";
 import "./globals.css";
 import Providers from "./components/provider";
+import Navbar from "./components/navbar";
+import Footer from "./components/footer";
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+});
 
 export const metadata: Metadata = {
   title: "QR-Hire",
@@ -14,8 +22,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-background text-foreground">
-        <Providers>{children}</Providers>
+      <body className={`${dmSans.variable} flex min-h-screen flex-col bg-background text-foreground`}>
+        <Providers>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </Providers>
       </body>
     </html>
   );
